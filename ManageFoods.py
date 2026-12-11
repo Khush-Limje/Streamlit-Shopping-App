@@ -1,33 +1,10 @@
 import streamlit as st
 import mysql.connector
 from Models.Food import Food
+from Models.Database  import Database
 import pandas as pd
 
-def getConnection() -> object:
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="shoppingapp"
-    )
-    return conn
-
-def InsertData(Foods:Food) -> int:
-    try:
-        conn = getConnection()
-        crsr = conn.cursor()
-        query:str = '''Insert into foods(FoodName,FoodDescription,FoodCategory,FoodPrice) Values(%s,%s,%s,%s)'''        
-        crsr.execute(query,(Foods.FoodName,Foods.FoodDescription,Foods.FoodCategory,Foods.FoodPrice))        
-        conn.commit()
-        return crsr.rowcount
-            
-    except Exception as ex:
-        st.error(f"{ex}")
-        conn.rollback()
-    
-    finally:
-        crsr.close()
-        conn.close()
+db = Database()
 
 st.title("Manage Foods")
 st.subheader("Hello Admin")
@@ -51,7 +28,7 @@ with add:
                 FoodCategory = Fcat,
                 FoodPrice = FPrice
                 )
-                rows = InsertData(food)
+                rows = db.InsertFood(food)
                 if rows > 0:
                     st.success("Food inserted to Database.")
                     data = [{
@@ -75,16 +52,5 @@ with delete:
 
 with show: 
     st.subheader("Show Food")
-    try:
-        conn = getConnection()        
-        query:str = '''Select * from foods'''
-        df = pd.read_sql_query(query,conn)
-        st.dataframe(df)
-            
-    except Exception as ex:
-        st.error(f"{ex}")
-    
-    finally:
-        conn.close()
-
-
+    dataframe = db.ShowFood()
+    st.dataframe(dataframe)
