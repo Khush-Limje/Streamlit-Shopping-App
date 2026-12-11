@@ -9,7 +9,6 @@ try:
     pg.run()
 except Exception as ex:
     st.error(f"{ex}")
-finally:
-    pass
+
 
  
