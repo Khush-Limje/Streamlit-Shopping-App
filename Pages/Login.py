@@ -1,5 +1,5 @@
 import streamlit as st
-from Models.User import User
+
 
 def render():
     st.markdown("<div class='auth-wrap'>", unsafe_allow_html=True)
