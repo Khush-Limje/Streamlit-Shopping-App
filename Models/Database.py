@@ -26,7 +26,6 @@ class Database:
             query:str = '''Insert into foods(FoodName,FoodDescription,FoodCategory,FoodPrice) Values(%s,%s,%s,%s)'''        
             __crsr.execute(query,(food.FoodName,food.FoodDescription,food.FoodCategory,food.FoodPrice))        
             __conn.commit()
-#            print(crsr.rowcount)
             return __crsr.rowcount            
         except Exception as ex:        
             __conn.rollback()    
@@ -35,7 +34,7 @@ class Database:
             raise ex
             
 
-    def ShowFood(self):
+    def DFShowFood(self):
         try:
             query:str = '''Select * from foods'''
             df = pd.read_sql_query(query,__conn)            
@@ -47,8 +46,23 @@ class Database:
             raise ex
             
   
-            
-        
+    def ShowFood(self):
+        try:
+            query:str = '''Select * from foods'''
+            __crsr.execute(query)
+            data = __crsr.fetchall()
+            return data
+        except Exception as ex:
+            __conn.close()
+            raise ex
+
+
+    def OrderFood(self):   
+        try:
+            pass
+        except Exception as ex:
+            raise ex
+
         
         
 
