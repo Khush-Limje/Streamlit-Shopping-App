@@ -1,5 +1,15 @@
 import streamlit as st
 
+
+def load_css():
+    try:
+        with open("CSS/style.css", "r", encoding="utf-8") as file:
+            st.markdown(f"<style>{file.read()}</style>", unsafe_allow_html=True)
+    except FileNotFoundError:
+        st.warning("CSS/style.css was not found.")
+
+load_css()
+
 def render():
     st.markdown("<div class='auth-wrap'>", unsafe_allow_html=True)
     st.markdown("<div class='eyebrow'>JOIN SHOEASE</div><h1 class='page-title'>Create your account</h1><p class='muted'>Sign up to save your cart and track your orders.</p>", unsafe_allow_html=True)
