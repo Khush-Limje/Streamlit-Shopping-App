@@ -1,9 +1,8 @@
 import streamlit as st
 
-
 def load_css():
     try:
-        with open("CSS/style.css", "r", encoding="utf-8") as file:
+        with open("C:/Users/ADMIN/Desktop/Streamlit/DeleveryApp/CSS/style.css", "r", encoding="utf-8") as file:
             st.markdown(f"<style>{file.read()}</style>", unsafe_allow_html=True)
     except FileNotFoundError:
         st.warning("CSS/style.css was not found.")
@@ -11,7 +10,7 @@ def load_css():
 load_css()
 
 def render():
-    st.markdown("<div class='auth-wrap'>", unsafe_allow_html=True)
+    #st.markdown("<div class='auth-wrap'>", unsafe_allow_html=True)
     st.markdown("<div class='eyebrow'>JOIN SHOEASE</div><h1 class='page-title'>Create your account</h1><p class='muted'>Sign up to save your cart and track your orders.</p>", unsafe_allow_html=True)
     with st.form("signup_form"):
         full_name = st.text_input("Full name", placeholder="Your name")
@@ -30,18 +29,8 @@ def render():
         elif password != confirm:
             st.error("Passwords do not match.")
         else:
-            try:
-                st.session_state.db.create_user(
-                    full_name.strip(), email, User.hash_password(password), phone.strip()
-                )
-                st.success("Account created! You can now log in.")
-                st.session_state.page = "Login"
-            except Exception as exc:
-                if "Duplicate" in str(exc):
-                    st.error("An account with this email already exists.")
-                else:
-                    st.error(f"Could not create account: {exc}")
-    if st.button("← Back to login", use_container_width=True):
-        st.session_state.page = "Login"
-        st.rerun()
+            pass
+            
+        
     st.markdown("</div>", unsafe_allow_html=True)
+render()
